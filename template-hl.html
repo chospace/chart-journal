@@ -102,7 +102,6 @@
     <a class="here" href="./">Jurnal Chart</a>
     <a href="https://chospace.github.io/trading-journal/">Jurnal Trading</a>
     <a href="https://chospace.github.io/briefspace/">Briefspace</a>
-    <a href="https://chospace.github.io/100-challenge/">100 Challenge</a>
   </div>
 </nav>
 
@@ -257,6 +256,7 @@ function openDetail(i){
       fld('What-if', d.whatif) +
       '<div class="fld lesson"><div class="k">Pelajaran</div><div class="v">' + esc(d.pelajaran) + '</div></div>' +
       '<div class="tags">' + tags + '</div>' +
+      (d.kind === 'trade' ? '<div><a href="https://chospace.github.io/trading-journal/" target="_blank" rel="noopener" style="font-weight:700">Lihat di Jurnal Trading \u2192</a></div>' : '') +
     '</div>' +
     '<div class="pnav">' +
       '<button id="prevBtn"' + (i <= 0 ? ' disabled' : '') + '>← Entri sebelumnya</button>' +
@@ -287,6 +287,11 @@ document.addEventListener('keydown', function(e){
 qEl.addEventListener('input', render);
 buildChips();
 render();
+var _h = (location.hash || '').match(/trade(\d+)/);
+if (_h) {
+  var _tn = 'Trade #' + _h[1];
+  for (var _i = 0; _i < currentList.length; _i++) { if (currentList[_i].trade === _tn) { openDetail(_i); break; } }
+}
 
 </script>
 </body>
