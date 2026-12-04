@@ -4,32 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jurnal Chart — Referensi Setup</title>
+<meta name="description" content="Arsip screenshot chart dan catatan setup dari jurnal trading — referensi pola yang berulang, dicatat apa adanya.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230A181D%22/%3E%3Cpath%20d%3D%22M14%2044%20L28%2028%20L36%2036%20L50%2018%22%20stroke%3D%22%232EE6A8%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M40%2018%20L50%2018%20L50%2028%22%20stroke%3D%22%232EE6A8%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0A181D; --card:#10222A; --card2:#0C1C22; --line:#1E3B44;
-    --txt:#E9F5F3; --muted:#7FA0A8; --faint:#5E7A82;
-    --mint:#2EE6A8; --coral:#FF6B8A; --accent:#97FCE4;
+    --text:#E9F5F3; --muted:#7FA0A8; --faint:#71909A;
+    --green:#2EE6A8; --red:#FF6B8A; --accent:#97FCE4;
   }
   [data-theme="light"]{
     --bg:#EDF1F7; --card:#ffffff; --card2:#E2EAF4; --line:#C7D3E4;
-    --txt:#1D2733; --muted:#54647C; --faint:#8494AB;
-    --mint:#0E9F7E; --coral:#E34F65; --accent:#0E9F7E;
+    --text:#1D2733; --muted:#54647C; --faint:#57687F;
+    --green:#0B7A5F; --red:#C9334E; --accent:#0B7A5F;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--bg);color:var(--txt);font-family:'Manrope',system-ui,sans-serif;padding:30px 16px 44px;max-width:1180px;margin:0 auto;line-height:1.5}
+  body{background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif;padding:30px 16px 44px;max-width:1180px;margin:0 auto;line-height:1.5}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
   .jlinks{display:flex;gap:16px;flex-wrap:wrap}
   .jlinks a{color:var(--muted);font-size:13.5px;font-weight:600;padding-bottom:2px}
-  .jlinks a:hover{color:var(--txt);text-decoration:none}
-  .jlinks a.here{color:var(--txt);border-bottom:2px solid var(--accent)}
-  nav a.brand{font-weight:800;font-size:16px;color:var(--txt)}
+  .jlinks a:hover{color:var(--text);text-decoration:none}
+  .jlinks a.here{color:var(--text);border-bottom:2px solid var(--accent)}
+  nav a.brand{font-weight:800;font-size:16px;color:var(--text)}
   nav a.brand:hover{text-decoration:none;color:var(--accent)}
-  #themetoggle{background:none;border:none;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--txt);line-height:1}
+  #themetoggle{background:none;border:none;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text);line-height:1}
   #themetoggle:hover{color:var(--accent)}
   #themetoggle svg{fill:currentColor}
   [data-theme="light"] .logo{background:rgba(14,159,126,.10)}
@@ -45,12 +46,12 @@
   .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-width:120px}
   .stat .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
   .stat .l{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
-  .stat.mint .n{color:var(--mint)}
+  .stat.mint .n{color:var(--green)}
   .stat.blue .n{color:var(--accent)}
   .searchbar{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
   .searchbar input{
     flex:1;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:10px;
-    color:var(--txt);padding:12px 16px;font-size:15px;font-family:inherit;outline:none;
+    color:var(--text);padding:12px 16px;font-size:15px;font-family:inherit;outline:none;
   }
   .searchbar input:focus{border-color:var(--accent)}
   .chips{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -59,7 +60,7 @@
     background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:999px;
     padding:6px 13px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;
   }
-  .chip:hover{color:var(--txt)}
+  .chip:hover{color:var(--text)}
   .chip.on{background:rgba(151,252,228,.13);border-color:rgba(151,252,228,.4);color:var(--accent)}
   .count{margin-top:18px;color:var(--faint);font-size:13px}
   .grid{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;align-items:start}
@@ -69,21 +70,21 @@
   .card .cover img{width:100%;height:auto;display:block}
   .badge{
     position:absolute;top:10px;left:10px;font-size:11.5px;font-weight:800;letter-spacing:.03em;
-    padding:4px 10px;border-radius:6px;background:rgba(10,24,29,.88);color:var(--mint);border:1px solid rgba(46,230,168,.5);
+    padding:4px 10px;border-radius:6px;background:rgba(10,24,29,.88);color:var(--green);border:1px solid rgba(46,230,168,.5);
   }
   .badge.pola{color:var(--accent);border-color:rgba(151,252,228,.45)}
   .card .body{padding:15px 18px 17px;display:flex;flex-direction:column;gap:8px}
   .card h2{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
-  .card h2 .tf{color:var(--mint)}
+  .card h2 .tf{color:var(--green)}
   .meta{color:var(--faint);font-size:12.5px;font-weight:600}
   .row{font-size:13.5px;line-height:1.55;color:var(--muted)}
-  .row b{color:var(--txt);font-weight:700}
+  .row b{color:var(--text);font-weight:700}
   .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .row.lesson{color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+  .row.lesson{color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
   .row.lesson b{color:var(--accent)}
   .tags{display:flex;gap:6px;flex-wrap:wrap}
   .tg{font-size:12px;font-weight:700;color:var(--accent);background:rgba(151,252,228,.07);border:1px solid var(--line);padding:3px 9px;border-radius:999px;cursor:pointer}
-  .open{font-size:12.5px;font-weight:700;color:var(--mint)}
+  .open{font-size:12.5px;font-weight:700;color:var(--green)}
   .empty{grid-column:1/-1;text-align:center;color:var(--faint);padding:48px 0;font-size:15px}
   footer{margin-top:44px;color:var(--faint);font-size:12.5px;text-align:center;line-height:1.7}
   .modal{position:fixed;inset:0;background:rgba(5,10,12,.92);display:none;z-index:60;overflow-y:auto;padding:22px 14px}
@@ -91,17 +92,17 @@
   .panel{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
   .panel .phead{display:flex;align-items:flex-start;gap:12px;padding:18px 22px 6px}
   .panel h2{font-size:21px;font-weight:800;letter-spacing:-.01em}
-  .panel h2 .tf{color:var(--mint)}
-  .x{margin-left:auto;background:var(--card2);border:1px solid var(--line);color:var(--txt);width:36px;height:36px;border-radius:8px;font-size:15px;cursor:pointer;flex:none;font-family:inherit}
+  .panel h2 .tf{color:var(--green)}
+  .x{margin-left:auto;background:var(--card2);border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:8px;font-size:15px;cursor:pointer;flex:none;font-family:inherit}
   .panel .meta{padding:0 22px}
   .panel img{width:100%;height:auto;display:block;margin-top:14px;background:var(--card2)}
   .panel .pbody{padding:18px 22px 8px;display:flex;flex-direction:column;gap:14px}
   .fld .k{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);margin-bottom:4px}
   .fld .v{font-size:14.5px;line-height:1.65;color:var(--muted)}
-  .fld.lesson .k{color:var(--accent)} .fld.lesson .v{color:var(--txt)}
+  .fld.lesson .k{color:var(--accent)} .fld.lesson .v{color:var(--text)}
   .pnav{display:flex;gap:10px;padding:14px 22px 20px}
   .pnav button{
-    flex:1;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;
+    flex:1;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:8px;
     padding:11px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;
   }
   .pnav button:disabled{opacity:.35;cursor:default}
