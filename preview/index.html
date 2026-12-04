@@ -13,17 +13,31 @@
     --txt:#E9F5F3; --muted:#7FA0A8; --faint:#5E7A82;
     --mint:#2EE6A8; --coral:#FF6B8A; --accent:#97FCE4;
   }
+  [data-theme="light"]{
+    --bg:#EDF1F7; --card:#ffffff; --card2:#E2EAF4; --line:#C7D3E4;
+    --txt:#1D2733; --muted:#54647C; --faint:#8494AB;
+    --mint:#0E9F7E; --coral:#E34F65; --accent:#0E9F7E;
+  }
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--bg);color:var(--txt);font-family:'Manrope',system-ui,sans-serif;padding:30px 16px 44px;max-width:1180px;margin:0 auto;line-height:1.5}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  nav.topnav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-  nav.topnav a.brand{font-weight:800;font-size:16px;color:var(--txt)}
-  nav.topnav a.brand:hover{text-decoration:none;color:var(--accent)}
-  .links{display:flex;gap:16px;flex-wrap:wrap}
-  .links a{color:var(--muted);font-size:13.5px;font-weight:600;padding-bottom:2px}
-  .links a:hover{color:var(--txt);text-decoration:none}
-  .links a.here{color:var(--txt);border-bottom:2px solid var(--accent)}
+  nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .jlinks{display:flex;gap:16px;flex-wrap:wrap}
+  .jlinks a{color:var(--muted);font-size:13.5px;font-weight:600;padding-bottom:2px}
+  .jlinks a:hover{color:var(--txt);text-decoration:none}
+  .jlinks a.here{color:var(--txt);border-bottom:2px solid var(--accent)}
+  nav a.brand{font-weight:800;font-size:16px;color:var(--txt)}
+  nav a.brand:hover{text-decoration:none;color:var(--accent)}
+  #themetoggle{background:none;border:none;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--txt);line-height:1}
+  #themetoggle:hover{color:var(--accent)}
+  #themetoggle svg{fill:currentColor}
+  [data-theme="light"] .logo{background:rgba(14,159,126,.10)}
+  [data-theme="light"] .chip.on{background:rgba(14,159,126,.10);border-color:rgba(14,159,126,.4)}
+  [data-theme="light"] .badge{background:rgba(255,255,255,.88);border-color:rgba(14,159,126,.5)}
+  [data-theme="light"] .badge.pola{border-color:rgba(14,159,126,.45)}
+  [data-theme="light"] .tg{background:rgba(14,159,126,.07)}
+  [data-theme="light"] .modal{background:rgba(29,39,51,.45)}
   h1{font-size:30px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:11px}
   .logo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:11px;background:rgba(151,252,228,.10);color:var(--accent)}
   header p{color:var(--muted);margin-top:8px;font-size:13px;font-weight:500;line-height:1.55;max-width:640px}
@@ -96,13 +110,14 @@
 </style>
 </head>
 <body>
-<nav class="topnav">
+<nav>
   <a class="brand" href="https://chospace.github.io/">← chospace</a>
-  <div class="links">
-    <a class="here" href="./">Jurnal Chart</a>
+  <div class="jlinks">
     <a href="https://chospace.github.io/trading-journal-preview/">Jurnal Trading</a>
+    <a class="here" href="https://chospace.github.io/chart-journal/preview/">Jurnal Chart</a>
     <a href="https://chospace.github.io/briefspace/">Briefspace</a>
   </div>
+  <button id="themetoggle" title="Ganti tema"><svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M22 41c10.4934.0 19-8.5066 19-19C41 11.5066 32.4934 3 22 3 11.5066 3 3 11.5066 3 22s8.5066 19 19 19zM7 22C7 13.7157 13.7157 7 22 7V37C13.7157 37 7 30.2843 7 22z"/></svg></button>
 </nav>
 
 <header>
@@ -294,6 +309,18 @@ if (_h) {
   for (var _i = 0; _i < currentList.length; _i++) { if (currentList[_i].trade === _tn) { openDetail(_i); break; } }
 }
 
+</script>
+<script>
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  try{ localStorage.setItem('tj-theme',t); }catch(e){}
+}
+var _saved=null; try{ _saved=localStorage.getItem('tj-theme'); }catch(e){}
+applyTheme(_saved||'dark');
+document.getElementById('themetoggle').addEventListener('click',function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  applyTheme(cur==='light'?'dark':'light');
+});
 </script>
 </body>
 </html>
