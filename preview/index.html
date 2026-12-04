@@ -203,7 +203,8 @@ function render(){
   var q = qEl.value.trim();
   currentList = DATA.filter(function(d){ return matches(d, q); })
                     .sort(function(a,b){ return b.date.localeCompare(a.date); });
-  countEl.textContent = currentList.length + ' dari ' + DATA.length + ' chart';
+  var filtered = q || activeKind || activeInst || activeTag;
+  countEl.textContent = filtered ? currentList.length + ' dari ' + DATA.length + ' chart' : '';
   if (!currentList.length){
     grid.innerHTML = '<div class="empty">Nggak ada chart yang cocok. Coba kata kunci atau filter lain.</div>';
     return;
